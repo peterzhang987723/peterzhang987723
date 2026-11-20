@@ -9,6 +9,8 @@ LLM Inference Kernels (`vLLM` / DeepSeek-V4) · Multi-Agent & RAG Systems (`Agen
 [![vLLM PRs](https://img.shields.io/badge/vLLM%20(%E2%AD%9097k)-5%20Kernel%20%26%20Model%20PRs-76B900?style=flat-square)](https://github.com/vllm-project/vllm/pulls?q=author%3Apeterzhang987723)
 [![AgentScope PRs](https://img.shields.io/badge/AgentScope%20(%E2%AD%9036k)-Upstream%20PRs-FF6A00?style=flat-square)](https://github.com/agentscope-ai/agentscope/pulls?q=author%3Apeterzhang987723)
 
+<p align="center"><img src="assets/impact.png" alt="Impact on the AI infrastructure ecosystem: 234k+ stars, 3.15M monthly downloads, 39k+ forks, vLLM draft acceptance 1.00 to 2.88" width="100%"></p>
+
 ### Impact at a Glance
 
 **28** upstream PRs across **10** AI infrastructure projects · **3 merged** · 21 under review. The merged projects together have **234k+ GitHub stars**, **~3.15M PyPI downloads/month** (vLLM + OpenViking) and **39k+ forks**. They sit on three consecutive layers of the AI application stack: **knowledge retrieval** (RAGFlow) → **agent memory** (OpenViking) → **model inference serving** (vLLM).
