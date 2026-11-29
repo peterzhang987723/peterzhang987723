@@ -3,6 +3,8 @@
 **AI Systems & Autonomous Agent Researcher**  
 LLM Inference Kernels (`vLLM` / DeepSeek-V4) · Post-Training RL Infra (`AReaL`) · Multi-Agent & RAG Systems (`AgentScope` / `OpenViking`) · Self-Evolving Agent Eval (`OpenEvolve` / AgentDojo)
 
+[Engineering notes in English and Chinese](articles/README.md) · [中文工程实测手记](articles/README.md)
+
 [![ORCID](https://img.shields.io/badge/ORCID-0009--0000--5314--6968-A6CE39?style=flat-square&logo=orcid&logoColor=white)](https://orcid.org/0009-0000-5314-6968)
 [![Zenodo](https://img.shields.io/badge/DOI-10.5281%2Fzenodo.23839673-00549F?style=flat-square&logo=zenodo&logoColor=white)](https://doi.org/10.5281/zenodo.23839673)
 [![Hugging Face](https://img.shields.io/badge/%F0%9F%A4%97%20Dataset-AgentDojo%20Audit-FFD21E?style=flat-square)](https://huggingface.co/datasets/zhangshoufa/AgentDojo-Reference-Solution-Audit)
