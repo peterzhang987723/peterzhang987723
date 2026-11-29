@@ -8,6 +8,8 @@ In speculative decoding, a draft model proposes tokens for a target model to ver
 
 My patch supplied that mapping. The tester kept the original shard names on the skip list, removed the manual workaround, and inspected the kernels that actually ran. The affected draft layers hit block-FP8 matrix multiplication in the older comparison. Those calls disappeared in the patched run. That observation connects the numerical answer to a specific execution path that an inference engineer can check. [Merged patch](https://github.com/vllm-project/vllm/pull/65647) · [Independent ROCm validation](https://github.com/vllm-project/vllm/pull/65647#issuecomment-6631700911)
 
+![DSpark reuses the target model’s mapping to expand the fused projection into wq_a and wkv, match the checkpoint skip list, and retain BF16 for this projection](dspark-quantization.png)
+
 | Observation | Comparison run | Patched run |
 | --- | --- | --- |
 | Environment | vLLM v0.32.0 | vLLM v0.33.0 plus #65647 |

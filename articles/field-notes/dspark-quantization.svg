@@ -1,0 +1,37 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1540" height="1100" viewBox="0 0 1540 1100" role="img" aria-labelledby="name"><title id="name">DSpark fused-layer lookup before FP8 quantization</title>
+<rect x="0" y="0" width="1540" height="1100" rx="0" fill="#071422" stroke="none" stroke-width="2"/>
+<text x="70" y="90" font-family="Hiragino Sans GB, PingFang SC, Microsoft YaHei, sans-serif" font-size="58" font-weight="700" fill="#EAF5FC">草稿层合并了，量化器怎样认得它？</text>
+<text x="72" y="150" font-family="Arial, Helvetica, sans-serif" font-size="39" font-weight="700" fill="#BCD0DD">How DSpark resolves a fused projection before quantization</text>
+<text x="74" y="207" font-family="Arial, Helvetica, sans-serif" font-size="27" font-weight="400" fill="#91A9BB">DeepSeek-V4 DSpark   /   vLLM #65647</text>
+<rect x="70" y="255" width="597" height="245" rx="17" fill="#102B43" stroke="#416075" stroke-width="2"/>
+<rect x="73" y="276" width="6" height="46" rx="0" fill="#77BFFE" stroke="none" stroke-width="2"/>
+<text x="104" y="320" font-family="Hiragino Sans GB, PingFang SC, Microsoft YaHei, sans-serif" font-size="38" font-weight="700" fill="#EAF5FC">检查点的跳过列表</text>
+<text x="106" y="363" font-family="Arial, Helvetica, sans-serif" font-size="28" font-weight="400" fill="#77BFFE">Checkpoint  ·  ignored_layers</text>
+<text x="103" y="434" font-family="Courier New, monospace" font-size="40" font-weight="700" fill="#F4FAFF">…attn.wq_a</text>
+<text x="374" y="434" font-family="Courier New, monospace" font-size="40" font-weight="700" fill="#F4FAFF">…attn.wkv</text>
+<rect x="808" y="255" width="660" height="245" rx="17" fill="#102B43" stroke="#416075" stroke-width="2"/>
+<rect x="812" y="276" width="6" height="46" rx="0" fill="#77BFFE" stroke="none" stroke-width="2"/>
+<text x="844" y="320" font-family="Hiragino Sans GB, PingFang SC, Microsoft YaHei, sans-serif" font-size="38" font-weight="700" fill="#EAF5FC">运行时的草稿层</text>
+<text x="846" y="363" font-family="Arial, Helvetica, sans-serif" font-size="28" font-weight="400" fill="#77BFFE">Runtime  ·  fused module</text>
+<text x="844" y="434" font-family="Courier New, monospace" font-size="40" font-weight="700" fill="#F4FAFF">…attn.fused_wqa_wkv</text>
+<polyline points="367,500 367,594" stroke="#77BFFE" stroke-width="4" fill="none" stroke-linejoin="round"/>
+<polygon points="367.0,594.0 373.7,580.6 360.3,580.6" fill="#77BFFE"/>
+<polyline points="1135,500 1135,594" stroke="#67DBBF" stroke-width="4" fill="none" stroke-linejoin="round"/>
+<polygon points="1135.0,594.0 1141.7,580.6 1128.3,580.6" fill="#67DBBF"/>
+<text x="114" y="558" font-family="Hiragino Sans GB, PingFang SC, Microsoft YaHei, sans-serif" font-size="27" font-weight="400" fill="#77BFFE">读取 / Read</text>
+<text x="818" y="558" font-family="Hiragino Sans GB, PingFang SC, Microsoft YaHei, sans-serif" font-size="27" font-weight="400" fill="#67DBBF">展开层名 / Expand</text>
+<rect x="70" y="600" width="1398" height="142" rx="17" fill="#103A35" stroke="#388978" stroke-width="2"/>
+<text x="105" y="651" font-family="Hiragino Sans GB, PingFang SC, Microsoft YaHei, sans-serif" font-size="38" font-weight="700" fill="#EAF5FC">DSpark 复用目标模型的映射表</text>
+<text x="107" y="704" font-family="Arial, Helvetica, sans-serif" font-size="30" font-weight="400" fill="#67DBBF">DSpark reuses the target model’s packed_modules_mapping</text>
+<text x="1081" y="651" font-family="Courier New, monospace" font-size="37" font-weight="700" fill="#F4FAFF">wq_a + wkv</text>
+<text x="1083" y="702" font-family="Hiragino Sans GB, PingFang SC, Microsoft YaHei, sans-serif" font-size="29" font-weight="400" fill="#67DBBF">匹配 / Match</text>
+<polyline points="770,742 770,790" stroke="#67DBBF" stroke-width="4" fill="none" stroke-linejoin="round"/>
+<polygon points="770.0,790.0 776.7,776.6 763.3,776.6" fill="#67DBBF"/>
+<rect x="70" y="795" width="1398" height="92" rx="15" fill="#153533" stroke="#39766D" stroke-width="2"/>
+<text x="103" y="851" font-family="Hiragino Sans GB, PingFang SC, Microsoft YaHei, sans-serif" font-size="35" font-weight="700" fill="#EAF5FC">两项均命中，草稿投影保留 BF16</text>
+<text x="815" y="850" font-family="Arial, Helvetica, sans-serif" font-size="24" font-weight="400" fill="#67DBBF">Both shards match: keep the draft projection in BF16</text>
+<polyline points="70,923 1468,923" stroke="#416075" stroke-width="2" fill="none" stroke-linejoin="round"/>
+<text x="73" y="969" font-family="Hiragino Sans GB, PingFang SC, Microsoft YaHei, sans-serif" font-size="28" font-weight="700" fill="#EAF5FC">社区复测 / Community validation</text>
+<text x="73" y="1013" font-family="Arial, Helvetica, sans-serif" font-size="36" font-weight="700" fill="#EAF5FC">8 × MI308X   ·   v0.32.0 → v0.33.0 + #65647   ·   17 × 23: empty → 391</text>
+<text x="74" y="1064" font-family="Hiragino Sans GB, PingFang SC, Microsoft YaHei, sans-serif" font-size="26" font-weight="400" fill="#BCD0DD">跨版本的短提示平均接受长度 / Short-prompt mean acceptance length across versions: 1.00 → 2.88</text>
+</svg>
